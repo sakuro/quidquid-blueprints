@@ -1,7 +1,7 @@
 ---------------------------------------------------------------------------------------------------
 Version: Unreleased
   Features:
-    - A blueprint can be requested temporarily: the editor opens with the materials it needs, shares Quidquid's key for temporary requests (Ctrl/Cmd + left click by default) and applies to blueprints only, not to books or planners
+    - A blueprint can be requested temporarily with Ctrl/Cmd + left click, like a recipe: the editor asks for the number of sets and requests the materials the blueprint needs for them. Books and planners are not supported
   Changes:
     - Showing the export string moved from Ctrl/Cmd + left click to Ctrl/Cmd + right click by default
 ---------------------------------------------------------------------------------------------------
