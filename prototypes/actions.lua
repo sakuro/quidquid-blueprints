@@ -18,4 +18,6 @@ data:extend({
   action("hold", "quidquid-hold-blueprint", "quidquid-blueprints.hold"),
   action("copy", "quidquid-copy-blueprint", "quidquid-blueprints.copy"),
   action("export", "quidquid-export-blueprint", "quidquid-blueprints.export"),
+  -- Quidquid's own input, so the key follows the recipe's temporary request.
+  action("request", "quidquid-temporary-request", "quidquid-blueprints.request"),
 })
