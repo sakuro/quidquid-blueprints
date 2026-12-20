@@ -99,6 +99,41 @@ local function copy_to_inventory(candidate, player_index)
   end)
 end
 
+-- Not a candidate-level check on the action itself: is_available is the same for every
+-- candidate of a type, so books and planners are refused here, where the candidate is known.
+local function resolve_leaf_blueprint(candidate, player)
+  if candidate.record_type ~= "blueprint" then
+    return nil, "quidquid-blueprints.action-request-blueprint-not-a-blueprint"
+  end
+  return resolve(candidate, player)
+end
+
+local function request_materials(candidate, player_index)
+  return api.run_action(candidate, player_index, resolve_leaf_blueprint, function(target, selected_candidate, player)
+    -- cost_to_build raises for a blueprint that has not been set up, as default_icons does.
+    if not (target.record or target.stack).is_blueprint_setup() then
+      return { "quidquid-blueprints.action-request-blueprint-no-materials" }
+    end
+    local ingredients = BlueprintLogic.ingredients((target.record or target.stack).cost_to_build)
+    if #ingredients == 0 then
+      return { "quidquid-blueprints.action-request-blueprint-no-materials" }
+    end
+    local opened = remote.call(
+      "quidquid.temporary-request-editor",
+      "open",
+      player.index,
+      { caption = selected_candidate.label, ingredients = ingredients }
+    )
+    if not opened then
+      return { "quidquid-blueprints.action-request-blueprint-unavailable" }
+    end
+  end)
+end
+
+local function request_is_available(player_index)
+  return remote.call("quidquid.temporary-request-editor", "is_available", player_index)
+end
+
 --- Hands in the export window module.
 ---
 --- Injected rather than required so this module stays loadable without the GUI one.
@@ -119,6 +154,10 @@ function BlueprintAction.add_interface()
   remote.add_interface("quidquid-blueprints.hold", { execute = hold })
   remote.add_interface("quidquid-blueprints.copy", { execute = copy_to_inventory })
   remote.add_interface("quidquid-blueprints.export", { execute = export })
+  remote.add_interface(
+    "quidquid-blueprints.request",
+    { execute = request_materials, is_available = request_is_available }
+  )
 end
 
 return BlueprintAction

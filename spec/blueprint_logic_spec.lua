@@ -700,4 +700,34 @@ describe("BlueprintLogic", function()
       assert.is_true(#display_call.ranges > 0)
     end)
   end)
+
+  describe(".ingredients", function()
+    it("renames count to amount and keeps each quality", function()
+      local cost = {
+        { name = "transport-belt", count = 10, quality = "normal" },
+        { name = "inserter", count = 2, quality = "rare" },
+      }
+
+      assert.are.same({
+        { name = "transport-belt", quality = "normal", amount = 10 },
+        { name = "inserter", quality = "rare", amount = 2 },
+      }, BlueprintLogic.ingredients(cost))
+    end)
+
+    it("reads the name of a quality given as a prototype", function()
+      local cost = { { name = "inserter", count = 1, quality = { name = "epic" } } }
+
+      assert.are.same({ { name = "inserter", quality = "epic", amount = 1 } }, BlueprintLogic.ingredients(cost))
+    end)
+
+    it("drops entries without a positive count", function()
+      local cost = { { name = "inserter", count = 0, quality = "normal" } }
+
+      assert.are.same({}, BlueprintLogic.ingredients(cost))
+    end)
+
+    it("returns an empty list for no cost", function()
+      assert.are.same({}, BlueprintLogic.ingredients(nil))
+    end)
+  end)
 end)

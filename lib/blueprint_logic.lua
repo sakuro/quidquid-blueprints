@@ -318,6 +318,27 @@ function BlueprintLogic.resolve_item(inventory, indices, item_main, record_type,
   return found
 end
 
+--- A blueprint's build cost as the editor's ingredient list.
+---
+--- `cost_to_build` names a quality either by its name or as a prototype, depending on
+--- where the engine read it from; the editor wants the name. Entries without a positive
+--- count are dropped, and fluids never appear in a cost.
+---@param cost table|nil  array of ItemWithQualityCount
+---@return table  array of { name, quality, amount }; empty when nothing is needed
+function BlueprintLogic.ingredients(cost)
+  local ingredients = {}
+  for _, entry in ipairs(cost or {}) do
+    if entry.count > 0 then
+      local quality = entry.quality
+      if type(quality) == "table" then
+        quality = quality.name
+      end
+      table.insert(ingredients, { name = entry.name, quality = quality or "normal", amount = entry.count })
+    end
+  end
+  return ingredients
+end
+
 local function append(list, value)
   local copy = { table.unpack(list) }
   table.insert(copy, value)

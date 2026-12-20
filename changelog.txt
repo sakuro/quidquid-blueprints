@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: Unreleased
+  Features:
+    - A blueprint can be requested temporarily: the editor opens with the materials it needs, shares Quidquid's key for temporary requests (Ctrl/Cmd + left click by default) and applies to blueprints only, not to books or planners
+  Changes:
+    - Showing the export string moved from Ctrl/Cmd + left click to Ctrl/Cmd + right click by default
+---------------------------------------------------------------------------------------------------
 Version: 0.6.0
 Date: 2026-09-29
   Changes:
